@@ -26,7 +26,7 @@ img{max-width:100%;display:block}
 header{position:sticky;top:0;z-index:10;background:rgba(251,244,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--champ)}
+.brand img{width:48px;height:48px;border-radius:50%}
 .brand span{font-family:Fraunces,serif;font-weight:800;font-size:22px}
 nav{display:flex;align-items:center;gap:22px}
 nav a{text-decoration:none;font-weight:500;font-size:15px}
@@ -42,9 +42,7 @@ nav a:hover{color:var(--rose)}
 .hero h1 em{font-style:italic;font-weight:500;color:var(--rose)}
 .hero p{font-size:18px;color:var(--taupe);max-width:36ch;margin-bottom:28px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.mirror{position:relative;aspect-ratio:4/4.4;max-width:420px;margin-left:auto;width:100%;border-radius:999px 999px 24px 24px;padding:14px;background:linear-gradient(135deg,#F6E2B3,#D8B878 40%,#A87D3A 55%,#EBD39C 75%,#C29A52);box-shadow:0 0 70px rgba(255,220,150,.6)}
-.mirror .glass{height:100%;border-radius:999px 999px 14px 14px;background:linear-gradient(135deg,#fff,#FCEFEA 50%,var(--blush));display:grid;place-items:center}
-.mirror img{width:72%;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--champ),0 14px 32px rgba(74,50,41,.18)}
+.hero-logo{width:100%;max-width:380px;margin-left:auto;border-radius:50%}
 section{padding:80px 0}
 h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin-bottom:10px}
 .lead{color:var(--taupe);margin-bottom:36px;max-width:56ch}
@@ -84,7 +82,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:860px){
   nav .link{display:none}
   .hero .wrap,.visit .wrap,.opening .wrap,.duo{grid-template-columns:1fr}
-  .mirror{margin:0 auto;max-width:300px}
+  .hero-logo{margin:0 auto;max-width:260px}
   .grid{grid-template-columns:1fr 1fr}
   section{padding:60px 0}
 }
@@ -119,7 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <a class="btn alt" href="tel:+905326991900">0532 699 19 00</a>
       </div>
     </div>
-    <div class="mirror"><div class="glass"><img src="logo.png" alt="Peti Paws Salon"></div></div>
+    <img class="hero-logo" src="logo.png" alt="Peti Paws Salon logosu">
   </div>
 </section>
 
