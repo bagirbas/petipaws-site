@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiyat Hesapla · Peti Paws Salon</title>
+<meta name="description" content="Peti Paws Salon fiyat hesaplayıcı: kedi ve köpeğiniz için ırk, kilo, tüy tipi ve hizmeti seçin, tahmini fiyatı hemen görün.">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,500..700&family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--cream:#FBF4EC;--blush:#F3D9CF;--blush2:#EBC3B5;--rose:#B0705C;--champ:#D8B878;--gold:#A87D3A;--cocoa:#4A3229;--taupe:#7D6156}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--cocoa);font-family:Poppins,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 120px}
+header{text-align:center}
+header img{width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--champ)}
+.brand{font-family:'Great Vibes',cursive;font-size:40px;color:var(--rose);margin:12px 0 0;line-height:1.1}
+h1{font-family:Fraunces,serif;font-size:26px;margin:4px 0 6px}
+.intro{color:var(--taupe);font-size:15px;margin:0 auto;max-width:460px;line-height:1.55}
+.step{background:#fff;border:1px solid var(--blush2);border-radius:18px;padding:18px;margin-top:16px}
+.step h2{font-family:Fraunces,serif;font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cocoa);color:#F6E2B3;font-family:Poppins,sans-serif;font-size:14px;font-weight:600;flex:none}
+.hint{font-size:13px;color:var(--taupe);margin:0 0 12px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.choice{appearance:none;border:1.5px solid var(--blush2);background:var(--cream);border-radius:14px;padding:12px 12px;min-height:48px;font:inherit;font-size:15px;color:var(--cocoa);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.choice small{font-size:12px;color:var(--taupe)}
+.choice b{font-weight:600}
+.choice:hover{border-color:var(--champ)}
+.choice[aria-pressed="true"]{border-color:var(--cocoa);background:var(--cocoa);color:#fff}
+.choice[aria-pressed="true"] small{color:#EBD39C}
+.choice:disabled{opacity:.4;cursor:not-allowed}
+.big .choice{align-items:center;text-align:center;font-size:17px;padding:16px}
+label.f{display:block;font-size:14px;font-weight:600;margin:4px 0 6px}
+input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--blush2);background:var(--cream);color:var(--cocoa)}
+input:focus,button:focus-visible{outline:3px solid var(--champ);outline-offset:2px}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sug button{appearance:none;border:1px solid var(--blush2);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;color:var(--cocoa);cursor:pointer;min-height:36px}
+.sug button:hover{border-color:var(--rose)}
+.info{margin-top:10px;font-size:13px;background:var(--cream);border-radius:12px;padding:10px 12px;color:var(--cocoa)}
+.info b{color:var(--rose)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.extras{display:flex;flex-direction:column;gap:8px}
+.extra{display:flex;align-items:center;gap:12px;border:1.5px solid var(--blush2);border-radius:14px;padding:10px 12px;cursor:pointer;background:var(--cream);min-height:48px}
+.extra input{width:20px;height:20px;accent-color:var(--cocoa);flex:none}
+.extra span{flex:1;font-size:15px}
+.extra em{font-style:normal;font-weight:600;white-space:nowrap}
+.extra small{display:block;font-size:12px;color:var(--taupe)}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.toggle input{width:20px;height:20px;accent-color:var(--cocoa)}
+.result{position:sticky;bottom:0;margin-top:20px;background:var(--cocoa);color:#fff;border-radius:20px;padding:18px 18px 16px;box-shadow:0 -6px 24px rgba(74,50,41,.18)}
+.result .lbl{font-size:12px;letter-spacing:2px;font-weight:600;color:#EBD39C}
+.result .total{font-family:Fraunces,serif;font-size:36px;font-weight:700;line-height:1.1;margin:2px 0 4px}
+.result ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:#F3D9CF}
+.result li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.result .note{font-size:12px;color:#EBC3B5;margin:8px 0 0;line-height:1.5}
+.cta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cta a{flex:1;min-width:150px;text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:13px 16px;border-radius:999px;min-height:48px}
+.cta .wa{background:#D8B878;color:var(--cocoa)}
+.cta .tel{border:1.5px solid #EBD39C;color:#fff}
+.empty{color:#EBC3B5;font-size:14px;margin:4px 0 0}
+footer{text-align:center;margin-top:24px;font-size:13px;color:var(--taupe);line-height:1.7}
+footer a{color:var(--cocoa);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="../logo.png" alt="Peti Paws logosu">
+<p class="brand">Peti Paws Salon</p>
+<h1>Fiyat Hesapla</h1>
+<p class="intro">Dostunuzu ve istediğiniz bakımı seçin, tahmini fiyatı hemen görün. Tüy durumunu salonda birlikte değerlendiririz.</p>
+</header>
+
+<main>
+<section class="step" aria-labelledby="s1">
+<h2 id="s1"><span class="num">1</span>Dostunuz kim?</h2>
+<div class="choices big" id="pet">
+<button class="choice" type="button" data-v="kedi" aria-pressed="false"><b>Kedi</b></button>
+<button class="choice" type="button" data-v="kopek" aria-pressed="false"><b>Köpek</b></button>
+</div>
+</section>
+
+<section class="step" id="dogStep" hidden aria-labelledby="s2">
+<h2 id="s2"><span class="num">2</span>Irkı ve kilosu</h2>
+<p class="hint">Irkını yazın; listede yoksa “Melez / Diğer” seçip kilo ve tüy tipini girin.</p>
+<label class="f" for="breed">Irk</label>
+<input type="text" id="breed" list="breeds" placeholder="Örn. Maltese, Golden, Poodle…" autocomplete="off">
+<datalist id="breeds"></datalist>
+<div class="sug" id="sug"></div>
+<div class="row2" id="sizeRow">
+<div><label class="f" for="kg">Kilosu (kg)</label><input type="number" id="kg" min="0" max="100" step="0.5" inputmode="decimal" placeholder="Örn. 6"></div>
+<div><span class="f" style="display:block;font-size:14px;font-weight:600;margin:4px 0 6px">Tüy tipi</span>
+<div class="choices" id="coat" style="grid-template-columns:1fr 1fr"><button class="choice" type="button" data-v="kisa" aria-pressed="false"><b>Kısa</b></button><button class="choice" type="button" data-v="uzun" aria-pressed="false"><b>Uzun</b></button></div></div>
+</div>
+<div class="info" id="catInfo" hidden></div>
+</section>
+
+<section class="step" id="svcStep" hidden aria-labelledby="s3">
+<h2 id="s3"><span class="num" id="svcNum">3</span>Hangi bakım?</h2>
+<p class="hint" id="svcHint">Bir hizmet seçin.</p>
+<div class="choices" id="svc"></div>
+<label class="toggle" id="noWashWrap" hidden><input type="checkbox" id="noWash"> Yıkamasız olsun <small style="color:var(--taupe)">(hijyen tıraşta −500 ₺)</small></label>
+</section>
+
+<section class="step" id="extStep" hidden aria-labelledby="s4">
+<h2 id="s4"><span class="num" id="extNum">4</span>Ek hizmetler</h2>
+<p class="hint">İsteğe bağlı, birden fazla seçebilirsiniz.</p>
+<div class="extras" id="ext"></div>
+</section>
+
+<section class="result" aria-live="polite">
+<div class="lbl">TAHMİNİ FİYAT</div>
+<p class="empty" id="empty">Seçim yaptıkça fiyat burada görünecek.</p>
+<div id="res" hidden>
+<div class="total" id="total"></div>
+<ul id="lines"></ul>
+<p class="note" id="note"></p>
+<div class="cta"><a class="wa" id="wa" href="#" target="_blank" rel="noopener">WhatsApp ile randevu al</a><a class="tel" href="tel:+905326991900">Ara: 0532 699 19 00</a></div>
+</div>
+</section>
+</main>
+
+<footer>
+Fiyatlar tahminidir; kesin fiyat, dostunuzun tüy ve kıtık durumu salonda görüldükten sonra belirlenir.<br>
+Altıntepe Mah. Emin Ali Paşa Cad. No:6/C, Maltepe · <a href="../">Ana sayfa</a> · <a href="../menu/">Cafe menüsü</a>
+</footer>
+</div>
+
+<script>
+// ---- Fiyat listesi (TL) ----
+const CAT = [
+  {id:'makine', name:'Makine tıraşı', p:2000},
+  {id:'yikama', name:'Yıkama', p:1750},
+  {id:'trasyikama', name:'Tıraş + Yıkama', p:3200}
+];
+// Boy & tüy: [makine, makas, hijyen, yikama]; null = uygulanmıyor
+const SIZE = {
+  kucuk:{label:'Küçük ırk (0–10 kg)', kisa:[2400,null,1500,1300], uzun:[2400,2900,1850,1500]},
+  orta: {label:'Orta ırk (10–20 kg)', kisa:[3100,null,2100,1900], uzun:[3100,3600,2300,2100]},
+  buyuk:{label:'Büyük ırk (20 kg üstü)', kisa:[4300,null,3500,3000], uzun:[4300,5300,3800,3500]}
+};
+// Özel fiyatlı ırklar
+const SPECIAL = {
+  'Standart Poodle':[6500,9000,5300,4500],
+  'Chow Chow':[null,10000,6500,5000],
+  'Akita':[null,10000,6500,5000],
+  'Samoyed':[null,10000,6500,5000],
+  'Cane Corso':[5500,null,4800,4000],
+  'Rottweiler':[5500,null,4800,4000]
+};
+const SVC = [
+  {id:0, name:'Makine tıraşı', d:'Kısa ve düzgün kesim'},
+  {id:1, name:'Makas tıraşı', d:'Irka özel şekillendirme'},
+  {id:2, name:'Hijyen tıraşı', d:'Pati, karın, göz çevresi'},
+  {id:3, name:'Yıkama', d:'Banyo, fön, tarama'}
+];
+const EXTRAS = [
+  {id:'tirnak', name:'Tırnak kesimi', p:350, both:true},
+  {id:'anal', name:'Anal kese temizliği', p:500, both:true},
+  {id:'tuy', name:'Renkli tüy takma', p:250, both:true},
+  {id:'kitik', name:'Kıtık açma', min:750, max:1750, d:'Yoğunluğa göre', both:true},
+  {id:'goz', name:'Göz açma / kafa düzeltme', p:1200, d:'Yıkamasız', dogOnly:true}
+];
+// Irk önerileri: tüy tipi (özel ırklar ayrı)
+const BREEDS = {
+  'Maltese':'uzun','Maltipoo':'uzun','Shih Tzu':'uzun','Yorkshire Terrier':'uzun','Pomeranian':'uzun','Toy Poodle':'uzun','Mini Poodle':'uzun',
+  'Bichon Frise':'uzun','Lhasa Apso':'uzun','Havanese':'uzun','Pekingese':'uzun','Cavalier King Charles':'uzun','Papillon':'uzun','Coton de Tulear':'uzun',
+  'Mini Schnauzer':'uzun','Schnauzer':'uzun','Cocker Spaniel':'uzun','Border Collie':'uzun','Golden Retriever':'uzun','Bernese':'uzun','Husky':'uzun','Collie':'uzun','Chihuahua (uzun tüylü)':'uzun',
+  'Chihuahua':'kisa','Pug':'kisa','French Bulldog':'kisa','Jack Russell':'kisa','Mini Pinscher':'kisa','Dachshund':'kisa','Boston Terrier':'kisa',
+  'Beagle':'kisa','English Bulldog':'kisa','Staffordshire':'kisa','Labrador':'kisa','Dalmatian':'kisa','Boxer':'kisa','Doberman':'kisa','Belçika Kurdu (Malinois)':'kisa','Alman Kurdu':'kisa'
+};
+const MIX = 'Melez / Diğer';
+const st = {pet:null, breed:'', special:null, kg:null, coat:null, svc:null, noWash:false, ext:new Set()};
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('tr-TR') + ' ₺';
+const norm = s => s.toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim();
+
+// datalist + popular chips
+const all = [...Object.keys(SPECIAL), ...Object.keys(BREEDS), MIX];
+$('breeds').innerHTML = all.map(b => `<option value="${b}">`).join('');
+['Maltese','Shih Tzu','Pomeranian','Golden Retriever','Standart Poodle',MIX].forEach(b => {
+  const x = document.createElement('button'); x.type='button'; x.textContent=b;
+  x.onclick = () => { $('breed').value=b; onBreed(); }; $('sug').appendChild(x);
+});
+
+function press(group, val){ group.querySelectorAll('.choice').forEach(c => c.setAttribute('aria-pressed', c.dataset.v===String(val) ? 'true':'false')); }
+function sizeOf(kg){ if(kg==null || isNaN(kg) || kg<=0) return null; return kg<=10?'kucuk':kg<=20?'orta':'buyuk'; }
+
+$('pet').onclick = e => { const b=e.target.closest('.choice'); if(!b) return; st.pet=b.dataset.v; st.svc=null; st.ext.clear(); press($('pet'), st.pet); render(); };
+$('coat').onclick = e => { const b=e.target.closest('.choice'); if(!b) return; st.coat=b.dataset.v; press($('coat'), st.coat); st.svc=null; render(); };
+$('kg').oninput = () => { st.kg = parseFloat(String($('kg').value).replace(',','.')); render(); };
+$('breed').addEventListener('input', onBreed); $('breed').addEventListener('change', onBreed);
+$('noWash').onchange = () => { st.noWash = $('noWash').checked; render(); };
+
+function onBreed(){
+  const v = $('breed').value; if(v===st.breed) return; st.breed = v;
+  const before = st.special + '|' + st.coat;
+  const sp = Object.keys(SPECIAL).find(k => norm(k)===norm(v)) || (norm(v)==='poodle (standart)'?'Standart Poodle':null);
+  st.special = sp || null;
+  const known = Object.keys(BREEDS).find(k => norm(k)===norm(v));
+  if(known){ st.coat = BREEDS[known]; press($('coat'), st.coat); }
+  if(before !== st.special + '|' + st.coat) st.svc = null;
+  render();
+}
+
+function prices(){ // returns [makine, makas, hijyen, yikama] or null
+  if(st.special) return SPECIAL[st.special];
+  const s = sizeOf(st.kg); if(!s || !st.coat) return null;
+  return SIZE[s][st.coat];
+}
+
+function render(){
+  const isDog = st.pet==='kopek', isCat = st.pet==='kedi';
+  $('dogStep').hidden = !isDog;
+  $('svcStep').hidden = !st.pet;
+  $('svcNum').textContent = isDog ? '3':'2';
+  $('extNum').textContent = isDog ? '4':'3';
+  $('sizeRow').hidden = !!st.special;
+  // info line
+  const info = $('catInfo');
+  if(isDog && st.special){ info.hidden=false; info.innerHTML = `<b>${st.special}</b> için özel fiyat listemiz geçerli; kilo ve tüy tipi gerekmez.`; }
+  else if(isDog && sizeOf(st.kg) && st.coat){ info.hidden=false; info.innerHTML = `Kategori: <b>${SIZE[sizeOf(st.kg)].label}, ${st.coat==='uzun'?'uzun':'kısa'} tüylü</b>`; }
+  else info.hidden = true;
+
+  // services
+  const svc = $('svc'); svc.innerHTML='';
+  if(isCat){
+    $('svcHint').textContent='Kedimiz için bir hizmet seçin.';
+    CAT.forEach(c => svc.appendChild(btn(c.id, c.name, fmt(c.p), false)));
+  } else if(isDog){
+    const p = prices();
+    $('svcHint').textContent = p ? 'Bir hizmet seçin. Soluk olanlar bu ırk/tüy tipine uygulanmıyor.' : 'Önce ırk, kilo ve tüy tipini seçin.';
+    SVC.forEach(s => {
+      const v = p ? p[s.id] : null;
+      svc.appendChild(btn(String(s.id), s.name, p ? (v==null?'Uygulanmıyor':fmt(v)) : s.d, !p || v==null));
+    });
+    svc.appendChild(btn('goz', 'Sadece göz açma / kafa düzeltme', 'Yıkamasız · '+fmt(1200), false));
+  }
+  if(st.svc!=null) press(svc, st.svc);
+  $('noWashWrap').hidden = !(isDog && st.svc==='2');
+  if(!(isDog && st.svc==='2')){ st.noWash=false; $('noWash').checked=false; }
+
+  // extras
+  $('extStep').hidden = !st.pet;
+  const ext = $('ext'); ext.innerHTML='';
+  EXTRAS.filter(x => !x.dogOnly && !(isCat && x.id==='goz')).forEach(x => {
+    if(st.svc==='goz' && x.id==='goz') return;
+    const l = document.createElement('label'); l.className='extra';
+    const price = x.p!=null ? fmt(x.p) : `${fmt(x.min)} – ${fmt(x.max)}`;
+    l.innerHTML = `<input type="checkbox" ${st.ext.has(x.id)?'checked':''}><span>${x.name}${x.d?`<small>${x.d}</small>`:''}</span><em>${price}</em>`;
+    l.querySelector('input').onchange = ev => { ev.target.checked ? st.ext.add(x.id) : st.ext.delete(x.id); total(); };
+    ext.appendChild(l);
+  });
+  total();
+}
+
+function btn(v, name, sub, disabled){
+  const b = document.createElement('button'); b.type='button'; b.className='choice'; b.dataset.v=v; b.disabled=disabled; b.setAttribute('aria-pressed','false');
+  b.innerHTML = `<b>${name}</b><small>${sub}</small>`;
+  b.onclick = () => { st.svc=v; render(); };
+  return b;
+}
+
+function total(){
+  const lines=[]; let lo=0, hi=0; const notes=[];
+  if(st.pet==='kedi' && st.svc){ const c=CAT.find(x=>x.id===st.svc); lines.push([c.name+' (kedi)', c.p]); lo+=c.p; hi+=c.p; }
+  if(st.pet==='kopek' && st.svc){
+    if(st.svc==='goz'){ lines.push(['Göz açma / kafa düzeltme', 1200]); lo+=1200; hi+=1200; }
+    else { const p=prices(); const v=p&&p[+st.svc];
+      if(v!=null){ const who = st.special || `${SIZE[sizeOf(st.kg)].label.split(' (')[0]}, ${st.coat==='uzun'?'uzun':'kısa'} tüy`;
+        lines.push([`${SVC[+st.svc].name} · ${who}`, v]); lo+=v; hi+=v;
+        if(st.svc==='2' && st.noWash){ lines.push(['Yıkamasız indirim', -500]); lo-=500; hi-=500; }
+        const longCoat = st.special==='Standart Poodle' || (!st.special && st.coat==='uzun');
+        if(st.svc==='3' && longCoat) notes.push('Uzun tüylülerde tarama, kıtık durumuna göre ekstra ücretlendirilebilir.');
+      }
+    }
+  }
+  const hasMain = lines.length>0;
+  st.ext.forEach(id => { const x=EXTRAS.find(e=>e.id===id); if(!x) return;
+    if(x.p!=null){ lines.push([x.name, x.p]); lo+=x.p; hi+=x.p; } else { lines.push([x.name, null, x]); lo+=x.min; hi+=x.max; notes.push('Kıtık açma ücreti yoğunluğa göre değişir.'); } });
+  const show = lines.length>0;
+  $('empty').hidden = show; $('res').hidden = !show;
+  if(!show) return;
+  $('total').textContent = lo===hi ? fmt(lo) : `${fmt(lo)} – ${fmt(hi)}`;
+  $('lines').innerHTML = lines.map(([n,v,x]) => `<li><span>${n}</span><span>${v==null?`${fmt(x.min)} – ${fmt(x.max)}`:(v<0?'−'+fmt(-v):fmt(v))}</span></li>`).join('');
+  notes.push('Kesin fiyat, tüy durumu salonda görüldükten sonra belirlenir.');
+  $('note').textContent = [...new Set(notes)].join(' ');
+  const pet = st.pet==='kedi' ? 'kedim' : `köpeğim${st.breed?` (${st.breed}${!st.special&&st.kg?`, ${st.kg} kg`:''})`:''}`;
+  const msg = `Merhaba, Peti Paws'ta ${pet} için randevu almak istiyorum.\n` + lines.map(([n])=>'• '+n).join('\n') + `\nTahmini fiyat: ${$('total').textContent}`;
+  $('wa').href = 'https://wa.me/905326991900?text=' + encodeURIComponent(msg);
+  if(!hasMain) $('note').textContent = 'Ana hizmet seçmediniz; yalnızca ek hizmetler hesaplandı. ' + $('note').textContent;
+}
+render();
+</script>
+</body>
+</html>
