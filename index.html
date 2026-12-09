@@ -21,8 +21,6 @@ body{font-family:Poppins,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;backgr
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.announce{background:var(--cocoa);color:var(--cream);text-align:center;font-size:14px;padding:10px 16px}
-.announce b{color:var(--champ)}
 header{position:sticky;top:0;z-index:10;background:rgba(251,244,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
@@ -55,15 +53,6 @@ h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,3.6vw,40px);l
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .duo .card{padding:34px;background:linear-gradient(160deg,#fff,var(--cream))}
 .duo h3{font-family:Fraunces,serif;font-size:26px}
-.opening{background:var(--blush)}
-.opening .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
-.ticket{display:flex;background:#fff;border-radius:22px;border:3px solid var(--champ);overflow:hidden}
-.ticket div{padding:18px 26px;text-align:center}
-.ticket div+div{border-left:2px dashed var(--champ)}
-.ticket small{display:block;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--rose)}
-.ticket b{font-family:Fraunces,serif;font-size:30px}
-.brands{margin-top:18px;font-size:14px;color:var(--taupe)}
-.brands b{color:var(--cocoa)}
 .visit{background:var(--cocoa);color:var(--cream)}
 .visit h2{color:#fff}
 .visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
@@ -81,17 +70,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .fab svg{width:20px;height:20px}
 @media(max-width:860px){
   nav .link{display:none}
-  .hero .wrap,.visit .wrap,.opening .wrap,.duo{grid-template-columns:1fr}
+  .hero .wrap,.visit .wrap,.duo{grid-template-columns:1fr}
   .hero-logo{margin:0 auto;max-width:260px}
   .grid{grid-template-columns:1fr 1fr}
   section{padding:60px 0}
 }
-@media(max-width:520px){.grid{grid-template-columns:1fr}.ticket div{padding:14px 14px}.ticket b{font-size:22px}.brand span{font-size:19px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.brand span{font-size:19px}}
 </style>
 </head>
 <body>
 
-<div class="announce" id="announce"><b>6 Aralık Pazar, 14.00</b> · Yeni yerimizde açılışımıza davetlisiniz! Sürpriz hediyeler sizi bekliyor.</div>
 
 <header>
   <div class="wrap">
@@ -145,18 +133,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </div>
 </section>
 
-<section class="opening" id="acilis">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">Yeni yerimizdeyiz</div>
-      <h2>Açılışımıza davetlisiniz!</h2>
-      <p class="lead" style="margin-bottom:0">Eski yerimizin tam karşısına taşındık. Açılış günü sürpriz hediyeler, eşantiyonlar ve açılışa özel fırsatlar sizi bekliyor.</p>
-      <p class="brands">Açılışta bizimle: <b>Bioxi · Tar Paws · Lucky Paw · Lopars · Bionell</b></p>
-    </div>
-    <div class="ticket"><div><small>TARİH</small><b>6 Aralık</b></div><div><small>GÜN</small><b>Pazar</b></div><div><small>SAAT</small><b>14.00</b></div></div>
-  </div>
-</section>
-
 <section class="visit" id="iletisim">
   <div class="wrap">
     <div>
@@ -186,9 +162,5 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 <a class="fab" href="https://wa.me/905326991900?text=Merhaba%2C%20Peti%20Paws%20i%C3%A7in%20randevu%20almak%20istiyorum." aria-label="WhatsApp ile yazın"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>WhatsApp</a>
 
-<script>
-// Açılış duyurusu 7 Aralık 2026'dan sonra kendiliğinden gizlenir.
-(function(){var end=new Date('2026-12-07T00:00:00+03:00');if(new Date()>=end){var a=document.getElementById('announce');if(a)a.remove();var o=document.getElementById('acilis');if(o)o.remove();}})();
-</script>
 </body>
 </html>
