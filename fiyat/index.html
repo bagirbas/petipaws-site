@@ -41,6 +41,10 @@ input:focus,button:focus-visible{outline:3px solid var(--champ);outline-offset:2
 .info{margin-top:10px;font-size:13px;background:var(--cream);border-radius:12px;padding:10px 12px;color:var(--cocoa)}
 .info b{color:var(--rose)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.alert{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:14px 16px;border:2px solid #B0705C;border-radius:14px;background:#FFF3EC;color:#7A3F2E}
+.alert svg{flex:none;margin-top:1px}
+.alert p{margin:0;font-size:15px;line-height:1.45;font-weight:500}
+.alert b{display:block;font-size:16px;font-weight:700;color:#4A3229}
 .extras{display:flex;flex-direction:column;gap:8px}
 .extra{display:flex;align-items:center;gap:12px;border:1.5px solid var(--blush2);border-radius:14px;padding:10px 12px;cursor:pointer;background:var(--cream);min-height:48px}
 .extra input{width:20px;height:20px;accent-color:var(--cocoa);flex:none}
@@ -101,8 +105,8 @@ footer a{color:var(--cocoa);font-weight:600}
 <section class="step" id="svcStep" hidden aria-labelledby="s3">
 <h2 id="s3"><span class="num" id="svcNum">3</span>Hangi bakım?</h2>
 <p class="hint" id="svcHint">Bir hizmet seçin.</p>
+<div class="alert" id="shortNote" role="note" hidden><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg><p><b>Önemli bilgi</b>Kısa tüylü köpekler için makas tıraşı yapılamamaktadır.</p></div>
 <div class="choices" id="svc"></div>
-<div class="info" id="shortNote" hidden><b>Bilgi:</b> Kısa tüylü köpekler için makas tıraşı yapılamamaktadır.</div>
 <label class="toggle" id="noWashWrap" hidden><input type="checkbox" id="noWash"> Yıkamasız olsun <small style="color:var(--taupe)">(hijyen tıraşta −500 ₺)</small></label>
 </section>
 
@@ -240,7 +244,8 @@ function render(){
     });
     svc.appendChild(btn('goz', 'Sadece göz açma / kafa düzeltme', 'Yıkamasız · '+fmt(1200), false));
   }
-  $('shortNote').hidden = !(isDog && !st.special && st.coat==='kisa');
+  const pp = isDog ? prices() : null;
+  $('shortNote').hidden = !(pp && pp[1]==null && (st.special ? ['Cane Corso','Rottweiler'].includes(st.special) : st.coat==='kisa'));
   if(st.svc!=null) press(svc, st.svc);
   $('noWashWrap').hidden = !(isDog && st.svc==='2');
   if(!(isDog && st.svc==='2')){ st.noWash=false; $('noWash').checked=false; }
