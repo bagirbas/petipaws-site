@@ -121,7 +121,7 @@ footer a{color:var(--cocoa);font-weight:600}
 
 <footer>
 Peti Paws Salon · Altıntepe Mah. Emin Ali Paşa Cad. No:6/C, Maltepe<br>
-<a href="tel:+905326991900">0532 699 19 00</a> · <a href="../">Ana sayfa</a> · <a href="../fiyat/">Fiyat hesapla</a>
+<a href="tel:+905326991900">0532 699 19 00</a> · <a href="../">Ana sayfa</a> · <a href="../fiyat/">Fiyat hesapla</a> · <a href="https://www.instagram.com/petipawssaloon/">@petipawssaloon</a>
 </footer>
 </div>
 
@@ -149,7 +149,7 @@ Peti Paws Salon · Altıntepe Mah. Emin Ali Paşa Cad. No:6/C, Maltepe<br>
 
 <script>
 // Google E-Tablo bağlantısı (Apps Script web uygulaması adresi)
-const ENDPOINT = "BURAYA_APPS_SCRIPT_ADRESI";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwlJdLw94HZL9ks0yeKfT7hjikqVomidmOz1DGkcSlLuBeaY8_FFDpqEdZEofF6p_T2/exec";
 const pets=document.getElementById('pets'), tpl=document.getElementById('pet-t'); let n=0;
 function renumber(){[...pets.children].forEach((p,i)=>{p.querySelector('h3').textContent=(i+1)+'. dost';p.querySelector('.rm').hidden=pets.children.length<2;});}
 function addPet(){
