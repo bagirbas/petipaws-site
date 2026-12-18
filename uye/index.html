@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Üye Ol · Peti Paws Salon</title>
+<meta name="description" content="Peti Paws Salon üyeliği: dostunuzu kaydedin, doğum gününde ve kampanyalarda haberiniz olsun.">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,500..700&family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--cream:#FBF4EC;--blush:#F3D9CF;--blush2:#EBC3B5;--rose:#B0705C;--champ:#D8B878;--gold:#A87D3A;--cocoa:#4A3229;--taupe:#7D6156}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--cocoa);font-family:Poppins,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 120px}
+header{text-align:center}
+header img{width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--champ)}
+.brand{font-family:'Great Vibes',cursive;font-size:40px;color:var(--rose);margin:12px 0 0;line-height:1.1}
+h1{font-family:Fraunces,serif;font-size:26px;margin:4px 0 6px}
+.intro{color:var(--taupe);font-size:15px;margin:0 auto;max-width:460px;line-height:1.55}
+.step{background:#fff;border:1px solid var(--blush2);border-radius:18px;padding:18px;margin-top:16px}
+.step h2{font-family:Fraunces,serif;font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cocoa);color:#F6E2B3;font-family:Poppins,sans-serif;font-size:14px;font-weight:600;flex:none}
+.hint{font-size:13px;color:var(--taupe);margin:0 0 12px}
+
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+label.f .opt{font-weight:400;color:var(--taupe);font-size:13px}
+input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--blush2);background:var(--cream);color:var(--cocoa)}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--champ);outline-offset:2px}
+input:user-invalid,select:user-invalid{border-color:#B0705C;background:#FFF3EC}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2>div>label.f{margin-top:12px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1;min-width:96px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--blush2);background:var(--cream);border-radius:12px;padding:11px 10px;min-height:46px;cursor:pointer;font-size:15px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--cocoa);border-color:var(--cocoa);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--champ);outline-offset:2px}
+.pet{position:relative;border-top:1px dashed var(--blush2);margin-top:18px;padding-top:6px}
+.pet:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pet h3{font-family:Fraunces,serif;font-size:17px;margin:8px 0 0;color:var(--rose)}
+.rm{position:absolute;right:0;top:12px;appearance:none;border:0;background:none;color:var(--taupe);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px}
+.add{appearance:none;width:100%;margin-top:16px;border:1.5px dashed var(--rose);background:#fff;color:var(--rose);border-radius:14px;padding:12px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;min-height:48px}
+.add:hover{background:var(--cream)}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.5;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--cocoa);flex:none}
+.check a{color:var(--rose);font-weight:600}
+details{margin-top:12px;background:var(--cream);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6;color:var(--taupe)}
+details summary{cursor:pointer;font-weight:600;color:var(--cocoa);min-height:28px}
+.submit{appearance:none;width:100%;margin-top:20px;border:0;background:var(--cocoa);color:#F6E2B3;border-radius:999px;padding:16px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;min-height:54px}
+.submit:disabled{opacity:.6;cursor:wait}
+.err{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FFF3EC;border:2px solid #B0705C;color:#7A3F2E;font-size:14px}
+.done{text-align:center;background:#fff;border:1px solid var(--blush2);border-radius:18px;padding:30px 20px;margin-top:16px}
+.done h2{font-family:Fraunces,serif;font-size:24px;margin:8px 0}
+.done p{color:var(--taupe);line-height:1.6;margin:0 0 16px}
+.done a{display:inline-block;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;background:#D8B878;color:var(--cocoa)}
+.hp{position:absolute;left:-9999px}
+footer{text-align:center;margin-top:24px;font-size:13px;color:var(--taupe);line-height:1.7}
+footer a{color:var(--cocoa);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a href="../"><img src="../logo.png" alt="Peti Paws ana sayfa"></a>
+<p class="brand">Peti Paws Salon</p>
+<h1>Üye Ol</h1>
+<p class="intro">Dostunuzu bir kez kaydedin; randevularda bilgileri tekrar sormayalım, doğum gününü birlikte kutlayalım.</p>
+</header>
+
+<main>
+<form id="f" novalidate>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<section class="step" aria-labelledby="s1">
+<h2 id="s1"><span class="num">1</span>Sizin bilgileriniz</h2>
+<div class="row2">
+<div><label class="f" for="ad">Ad</label><input id="ad" name="ad" type="text" autocomplete="given-name" required></div>
+<div><label class="f" for="soyad">Soyad</label><input id="soyad" name="soyad" type="text" autocomplete="family-name" required></div>
+</div>
+<label class="f" for="tel">Cep telefonu</label>
+<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required pattern="[0-9 +()\-]{10,}">
+<label class="f" for="eposta">E-posta <span class="opt">(isteğe bağlı)</span></label>
+<input id="eposta" name="eposta" type="email" autocomplete="email">
+<label class="f" for="tel2">İkinci iletişim kişisi <span class="opt">(isteğe bağlı: size ulaşamazsak aranacak kişi)</span></label>
+<div class="row2" style="margin-top:-6px">
+<div><input id="tel2ad" name="tel2ad" type="text" placeholder="Adı ve yakınlığı (ör. Ayşe, eşim)" aria-label="İkinci iletişim kişisinin adı"></div>
+<div><input id="tel2" name="tel2" type="tel" inputmode="tel" placeholder="Telefonu" aria-label="İkinci iletişim telefonu"></div>
+</div>
+</section>
+
+<section class="step" aria-labelledby="s2">
+<h2 id="s2"><span class="num">2</span>Dostunuzun bilgileri</h2>
+<div id="pets"></div>
+<button type="button" class="add" id="add">+ Bir dost daha ekle</button>
+</section>
+
+<section class="step" aria-labelledby="s3">
+<h2 id="s3"><span class="num">3</span>Onaylar</h2>
+<label class="check"><input type="checkbox" name="kvkk" id="kvkk" required><span><a href="#kvkk-metni" onclick="document.getElementById('kvkk-metni').open=true">Aydınlatma metnini</a> okudum; bilgilerimin üyelik ve randevu işlemleri için işlenmesini kabul ediyorum.</span></label>
+<label class="check"><input type="checkbox" name="izin" id="izin"><span>Kampanya, indirim ve dostumun doğum günü mesajlarının bana SMS, WhatsApp ve e-posta ile gönderilmesine izin veriyorum. <span style="color:var(--taupe)">(İsteğe bağlı, istediğiniz zaman vazgeçebilirsiniz.)</span></span></label>
+<details id="kvkk-metni"><summary>Aydınlatma metni</summary>
+<p>Peti Paws Salon olarak, bu formda paylaştığınız ad, soyad, telefon, e-posta, ikinci iletişim kişisi bilgileri ile dostunuzun bilgilerini 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında; üyelik kaydınızı oluşturmak, randevu ve bakım hizmetlerini yürütmek, gerektiğinde sizinle iletişime geçmek amacıyla işliyoruz. İzin vermeniz halinde kampanya ve kutlama mesajları göndermek için de kullanırız.</p>
+<p>Bilgileriniz yalnızca bu amaçlarla, Google'ın bulut tablo hizmetinde saklanır ve üçüncü kişilerle paylaşılmaz. Kanun'un 11. maddesindeki haklarınızı kullanmak, bilgilerinizi güncellemek ya da silinmesini istemek için 0532 699 19 00 numarasından veya salonumuzdan bize ulaşabilirsiniz.</p>
+</details>
+<div class="err" id="err" role="alert" hidden></div>
+<button class="submit" id="go" type="submit">Kaydımı tamamla</button>
+</section>
+</form>
+
+<div class="done" id="done" hidden tabindex="-1">
+<svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><g fill="#B0705C"><ellipse cx="50" cy="66" rx="24" ry="20"/><ellipse cx="22" cy="40" rx="10" ry="13"/><ellipse cx="40" cy="22" rx="10" ry="13"/><ellipse cx="60" cy="22" rx="10" ry="13"/><ellipse cx="78" cy="40" rx="10" ry="13"/></g></svg>
+<h2>Hoş geldiniz!</h2>
+<p id="donetxt">Kaydınız alındı. Randevu için bize WhatsApp'tan yazabilirsiniz.</p>
+<a href="https://wa.me/905326991900?text=Merhaba%2C%20Peti%20Paws%20i%C3%A7in%20randevu%20almak%20istiyorum.">WhatsApp ile randevu al</a>
+</div>
+</main>
+
+<footer>
+Peti Paws Salon · Altıntepe Mah. Emin Ali Paşa Cad. No:6/C, Maltepe<br>
+<a href="tel:+905326991900">0532 699 19 00</a> · <a href="../">Ana sayfa</a> · <a href="../fiyat/">Fiyat hesapla</a>
+</footer>
+</div>
+
+<template id="pet-t">
+<div class="pet">
+<h3></h3>
+<button type="button" class="rm">Kaldır</button>
+<label class="f">Türü</label>
+<div class="seg" role="radiogroup"><label><input type="radio" data-k="tur" value="Köpek" required checked>Köpek</label><label><input type="radio" data-k="tur" value="Kedi">Kedi</label></div>
+<div class="row2">
+<div><label class="f">Adı</label><input type="text" data-k="ad" required></div>
+<div><label class="f">Cinsi</label><input type="text" data-k="cins" list="irklar" placeholder="ör. Maltese, melez" required></div>
+</div>
+<div class="row2">
+<div><label class="f">Doğum tarihi <span class="opt">(yaklaşık da olur)</span></label><input type="date" data-k="dogum"></div>
+<div><label class="f">Cinsiyeti</label><div class="seg" role="radiogroup"><label><input type="radio" data-k="cinsiyet" value="Dişi">Dişi</label><label><input type="radio" data-k="cinsiyet" value="Erkek">Erkek</label></div></div>
+</div>
+<label class="f">Kısırlaştırıldı mı?</label>
+<div class="seg" role="radiogroup"><label><input type="radio" data-k="kisir" value="Evet">Evet</label><label><input type="radio" data-k="kisir" value="Hayır">Hayır</label><label><input type="radio" data-k="kisir" value="Bilmiyorum">Bilmiyorum</label></div>
+<label class="f">Sağlık notu / alerji <span class="opt">(isteğe bağlı)</span></label>
+<textarea data-k="saglik" placeholder="ör. Cildi hassas, tavuk alerjisi var, kulaklarına dokunulmasını sevmiyor"></textarea>
+</div>
+</template>
+<datalist id="irklar"><option>Maltese</option><option>Pomeranian</option><option>Toy Poodle</option><option>Poodle</option><option>Yorkshire Terrier</option><option>Shih Tzu</option><option>Chihuahua</option><option>Golden Retriever</option><option>Labrador</option><option>Cavalier King Charles</option><option>Bichon Frise</option><option>Jack Russell Terrier</option><option>French Bulldog</option><option>Pug</option><option>Husky</option><option>Samoyed</option><option>Chow Chow</option><option>Scottish Fold</option><option>British Shorthair</option><option>Tekir</option><option>Van Kedisi</option><option>Melez</option></datalist>
+
+<script>
+// Google E-Tablo bağlantısı (Apps Script web uygulaması adresi)
+const ENDPOINT = "BURAYA_APPS_SCRIPT_ADRESI";
+const pets=document.getElementById('pets'), tpl=document.getElementById('pet-t'); let n=0;
+function renumber(){[...pets.children].forEach((p,i)=>{p.querySelector('h3').textContent=(i+1)+'. dost';p.querySelector('.rm').hidden=pets.children.length<2;});}
+function addPet(){
+  const node=tpl.content.firstElementChild.cloneNode(true); n++;
+  node.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k;
+    if(el.type==='radio'){el.name=k+'_'+n;} else {el.id=k+'_'+n; el.name=k+'_'+n; const l=el.previousElementSibling; if(l&&l.matches('label.f')) l.htmlFor=el.id;}
+  });
+  node.querySelectorAll('.seg[role=radiogroup]').forEach(g=>{const l=g.previousElementSibling; if(l) g.setAttribute('aria-label',l.textContent);});
+  node.querySelector('.rm').onclick=()=>{node.remove();renumber();};
+  pets.appendChild(node); renumber(); return node;
+}
+addPet();
+document.getElementById('add').onclick=()=>{if(pets.children.length<5){addPet().querySelector('[data-k=ad]').focus();} if(pets.children.length>=5) document.getElementById('add').hidden=true;};
+const f=document.getElementById('f'), err=document.getElementById('err'), go=document.getElementById('go');
+function v(name){const el=f.elements[name]; return el? (el.value||'').trim():'';}
+f.addEventListener('submit',async e=>{
+  e.preventDefault(); err.hidden=true;
+  const bad=[...f.querySelectorAll('[required]')].filter(el=>el.type==='checkbox'?!el.checked:!el.checkValidity());
+  if(bad.length){
+    err.textContent = bad.some(el=>el.id==='kvkk') && bad.length===1 ? 'Devam etmek için aydınlatma metnini onaylamanız gerekiyor.' : 'Lütfen işaretli alanları doldurun.';
+    err.hidden=false; bad[0].focus(); return;
+  }
+  if(v('website')) return;
+  const data={ad:v('ad'),soyad:v('soyad'),tel:v('tel'),eposta:v('eposta'),tel2ad:v('tel2ad'),tel2:v('tel2'),
+    kvkk:true, izin:document.getElementById('izin').checked,
+    dostlar:[...pets.children].map(p=>{const o={}; p.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k; if(el.type==='radio'){if(el.checked)o[k]=el.value; else o[k]=o[k]||'';} else o[k]=el.value.trim();}); return o;})};
+  go.disabled=true; go.textContent='Gönderiliyor…';
+  try{
+    if(ENDPOINT.startsWith('BURAYA')) throw new Error('setup');
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    const names=data.dostlar.map(d=>d.ad).filter(Boolean);
+    document.getElementById('donetxt').textContent=(names.length?names.join(' ve ')+' artık Peti Paws ailesinde! ':'Kaydınız alındı. ')+'Randevu için bize WhatsApp\'tan yazabilirsiniz.';
+    f.hidden=true; const d=document.getElementById('done'); d.hidden=false; d.focus(); window.scrollTo({top:0,behavior:'smooth'});
+  }catch(x){
+    err.textContent='Kayıt şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da 0532 699 19 00 numarasından bize yazın.'; err.hidden=false;
+  }finally{go.disabled=false; go.textContent='Kaydımı tamamla';}
+});
+</script>
+</body>
+</html>
