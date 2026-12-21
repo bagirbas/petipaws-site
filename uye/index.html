@@ -188,7 +188,7 @@ f.addEventListener('submit',async e=>{
   if(v('website')) return;
   const AB='ABCDEFGHJKMNPRSTUVYZ23456789', rnd=new Uint32Array(5); crypto.getRandomValues(rnd);
   const kod='PP-'+[...rnd].map(x=>AB[x%AB.length]).join('');
-  const son=new Date(); son.setDate(son.getDate()+30);
+  const son=new Date(2027,0,30); // tüm kodlar için sabit son kullanma tarihi
   const pad=n=>String(n).padStart(2,'0'), sonTR=pad(son.getDate())+'.'+pad(son.getMonth()+1)+'.'+son.getFullYear();
   const data={kod, kodSon:son.getFullYear()+'-'+pad(son.getMonth()+1)+'-'+pad(son.getDate()), ad:v('ad'),soyad:v('soyad'),tel:v('tel'),eposta:v('eposta'),tel2ad:v('tel2ad'),tel2:v('tel2'),
     kvkk:true, izin:document.getElementById('izin').checked,
