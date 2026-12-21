@@ -196,14 +196,29 @@ f.addEventListener('submit',async e=>{
   go.disabled=true; go.textContent='Gönderiliyor…';
   try{
     if(ENDPOINT.startsWith('BURAYA')) throw new Error('setup');
-    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+    let ok=false;
+    for(let deneme=0; deneme<2 && !ok; deneme++){
+      try{
+        const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+        ok = r.ok && (await r.text()).trim()==='ok';
+      }catch(_){ ok=false; }
+    }
+    if(!ok){ window.__yedek=data; throw new Error('kayit'); }
     const names=data.dostlar.map(d=>d.ad).filter(Boolean);
     document.getElementById('donetxt').textContent=names.length?names.join(' ve ')+' artık Peti Paws ailesinde!':'Kaydınız alındı.';
     document.getElementById('kod').textContent=kod; document.getElementById('kodson').textContent=sonTR;
     document.getElementById('wakod').href='https://wa.me/905326991900?text='+encodeURIComponent(`Merhaba, Peti Paws'a üye oldum. %10 indirim kodum: ${kod} (${data.ad} ${data.soyad}${names.length?', '+names.join(', '):''}). Son kullanma: ${sonTR}`);
     f.hidden=true; const d=document.getElementById('done'); d.hidden=false; d.focus(); window.scrollTo({top:0,behavior:'smooth'});
   }catch(x){
-    err.textContent='Kayıt şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da 0532 699 19 00 numarasından bize yazın.'; err.hidden=false;
+    const y=window.__yedek;
+    if(y){
+      const dl=y.dostlar.map(d=>`${d.ad} (${d.tur||''}${d.cins?', '+d.cins:''}${d.dogum?', doğum: '+d.dogum:''})`).join('; ');
+      const msg=`Merhaba, Peti Paws üyelik formunu doldurdum ama kayıt gönderilemedi. Bilgilerim: ${y.ad} ${y.soyad}, ${y.tel}${y.eposta?', '+y.eposta:''}. Dostlarım: ${dl}.`;
+      err.innerHTML='Kayıt şu an gönderilemedi. Lütfen tekrar deneyin ya da bilgilerinizi tek dokunuşla WhatsApp\'tan bize iletin; kaydınızı biz yapalım ve indirim kodunuzu gönderelim.<br><a style="display:inline-block;margin-top:10px;font-weight:700;color:#4A3229" href="https://wa.me/905326991900?text='+encodeURIComponent(msg)+'">Bilgilerimi WhatsApp\'tan gönder</a>';
+    } else {
+      err.textContent='Kayıt şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da 0532 699 19 00 numarasından bize yazın.';
+    }
+    err.hidden=false; err.scrollIntoView({block:'center'});
   }finally{go.disabled=false; go.textContent='Kaydımı tamamla';}
 });
 </script>
