@@ -52,6 +52,13 @@ details summary{cursor:pointer;font-weight:600;color:var(--cocoa);min-height:28p
 .submit{appearance:none;width:100%;margin-top:20px;border:0;background:var(--cocoa);color:#F6E2B3;border-radius:999px;padding:16px;font:inherit;font-size:17px;font-weight:600;cursor:pointer;min-height:54px}
 .submit:disabled{opacity:.6;cursor:wait}
 .err{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FFF3EC;border:2px solid #B0705C;color:#7A3F2E;font-size:14px}
+.gift{margin:12px auto 0;max-width:460px;background:#fff;border:1.5px dashed var(--rose);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--cocoa);line-height:1.5}
+.gift b{color:var(--rose)}
+.code{margin:6px auto 4px;display:inline-block;font-family:Fraunces,serif;font-weight:800;font-size:34px;letter-spacing:3px;color:var(--cocoa);background:var(--cream);border:2px dashed var(--champ);border-radius:16px;padding:10px 22px}
+.codecap{font-size:13px;letter-spacing:2px;font-weight:600;color:var(--gold)}
+.codeinfo{font-size:13px;color:var(--taupe);margin:6px 0 16px;line-height:1.6}
+.done .btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.done a.alt{background:transparent;border:1.5px solid var(--champ)}
 .done{text-align:center;background:#fff;border:1px solid var(--blush2);border-radius:18px;padding:30px 20px;margin-top:16px}
 .done h2{font-family:Fraunces,serif;font-size:24px;margin:8px 0}
 .done p{color:var(--taupe);line-height:1.6;margin:0 0 16px}
@@ -69,6 +76,7 @@ footer a{color:var(--cocoa);font-weight:600}
 <p class="brand">Peti Paws Salon</p>
 <h1>Üye Ol</h1>
 <p class="intro">Dostunuzu bir kez kaydedin; randevularda bilgileri tekrar sormayalım, doğum gününü birlikte kutlayalım.</p>
+<p class="gift"><b>%10 hoş geldin indirimi</b> · Üye olun, kişiye özel indirim kodunuz hemen ekranda!</p>
 </header>
 
 <main>
@@ -114,8 +122,12 @@ footer a{color:var(--cocoa);font-weight:600}
 <div class="done" id="done" hidden tabindex="-1">
 <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><g fill="#B0705C"><ellipse cx="50" cy="66" rx="24" ry="20"/><ellipse cx="22" cy="40" rx="10" ry="13"/><ellipse cx="40" cy="22" rx="10" ry="13"/><ellipse cx="60" cy="22" rx="10" ry="13"/><ellipse cx="78" cy="40" rx="10" ry="13"/></g></svg>
 <h2>Hoş geldiniz!</h2>
-<p id="donetxt">Kaydınız alındı. Randevu için bize WhatsApp'tan yazabilirsiniz.</p>
-<a href="https://wa.me/905326991900?text=Merhaba%2C%20Peti%20Paws%20i%C3%A7in%20randevu%20almak%20istiyorum.">WhatsApp ile randevu al</a>
+<p id="donetxt">Kaydınız alındı.</p>
+<div class="codecap">%10 İNDİRİM KODUNUZ</div>
+<div class="code" id="kod">PP-00000</div>
+<p class="codeinfo">Bakım veya butik alışverişinde bir kez geçerlidir.<br>Son kullanma: <b id="kodson"></b> · Diğer kampanyalarla birleştirilemez.</p>
+<div class="btns"><a id="wakod" href="#">Kodumu WhatsApp'a kaydet</a>
+<a class="alt" href="https://wa.me/905326991900?text=Merhaba%2C%20Peti%20Paws%20i%C3%A7in%20randevu%20almak%20istiyorum.">WhatsApp ile randevu al</a></div>
 </div>
 </main>
 
@@ -174,7 +186,11 @@ f.addEventListener('submit',async e=>{
     err.hidden=false; bad[0].focus(); return;
   }
   if(v('website')) return;
-  const data={ad:v('ad'),soyad:v('soyad'),tel:v('tel'),eposta:v('eposta'),tel2ad:v('tel2ad'),tel2:v('tel2'),
+  const AB='ABCDEFGHJKMNPRSTUVYZ23456789', rnd=new Uint32Array(5); crypto.getRandomValues(rnd);
+  const kod='PP-'+[...rnd].map(x=>AB[x%AB.length]).join('');
+  const son=new Date(); son.setDate(son.getDate()+30);
+  const pad=n=>String(n).padStart(2,'0'), sonTR=pad(son.getDate())+'.'+pad(son.getMonth()+1)+'.'+son.getFullYear();
+  const data={kod, kodSon:son.getFullYear()+'-'+pad(son.getMonth()+1)+'-'+pad(son.getDate()), ad:v('ad'),soyad:v('soyad'),tel:v('tel'),eposta:v('eposta'),tel2ad:v('tel2ad'),tel2:v('tel2'),
     kvkk:true, izin:document.getElementById('izin').checked,
     dostlar:[...pets.children].map(p=>{const o={}; p.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k; if(el.type==='radio'){if(el.checked)o[k]=el.value; else o[k]=o[k]||'';} else o[k]=el.value.trim();}); return o;})};
   go.disabled=true; go.textContent='Gönderiliyor…';
@@ -182,7 +198,9 @@ f.addEventListener('submit',async e=>{
     if(ENDPOINT.startsWith('BURAYA')) throw new Error('setup');
     await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
     const names=data.dostlar.map(d=>d.ad).filter(Boolean);
-    document.getElementById('donetxt').textContent=(names.length?names.join(' ve ')+' artık Peti Paws ailesinde! ':'Kaydınız alındı. ')+'Randevu için bize WhatsApp\'tan yazabilirsiniz.';
+    document.getElementById('donetxt').textContent=names.length?names.join(' ve ')+' artık Peti Paws ailesinde!':'Kaydınız alındı.';
+    document.getElementById('kod').textContent=kod; document.getElementById('kodson').textContent=sonTR;
+    document.getElementById('wakod').href='https://wa.me/905326991900?text='+encodeURIComponent(`Merhaba, Peti Paws'a üye oldum. %10 indirim kodum: ${kod} (${data.ad} ${data.soyad}${names.length?', '+names.join(', '):''}). Son kullanma: ${sonTR}`);
     f.hidden=true; const d=document.getElementById('done'); d.hidden=false; d.focus(); window.scrollTo({top:0,behavior:'smooth'});
   }catch(x){
     err.textContent='Kayıt şu an gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da 0532 699 19 00 numarasından bize yazın.'; err.hidden=false;
